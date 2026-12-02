@@ -25,7 +25,20 @@
   .flag{ display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
   .f-graded{ background:#e8f6ee; color:var(--green); } .f-thin{ background:#fff4e0; color:var(--amber); } .f-none{ background:#fbe9f2; color:var(--red); }
   .chip{ display:inline-block; width:16px; height:16px; border-radius:50%; background:var(--yellow); vertical-align:middle; }
-  .scroll{ overflow:visible; }
+  .scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  @media (max-width:640px){
+    .wrap{ padding:14px 10px 48px; }
+    h1{ font-size:21px; line-height:1.2; }
+    .sub{ font-size:12px; }
+    .tabbtn,.moretab{ padding:8px 10px; font-size:12.5px; }
+    .tabmore{ margin-left:0; }
+    .cmp h2{ font-size:17px; }
+    .prog{ padding:11px 12px; gap:9px; }
+    .pct{ font-size:14px; }
+    #chkTable{ font-size:11px; }
+    #chkTable th,#chkTable td{ padding:4px 5px; }
+    .gpTable th,.gpTable td,.wTable th,.wTable td{ padding:5px 6px; font-size:11.5px; }
+  }
   table{ border-collapse:collapse; width:100%; font-size:12px; min-width:1260px; }
   th,td{ padding:7px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
   thead th{ background:var(--navy); color:#fff; font-weight:600; font-size:10.5px; text-transform:uppercase; letter-spacing:.02em; position:sticky; top:0; z-index:5; }
@@ -85,6 +98,17 @@ td.cgr.buycell{ background:#eef4ff; }
 .sp-own{ background:#e6f4ea; color:#1f6f43; } .sp-no{ background:#f3f4f6; color:#6b7280; } .sp-sub{ background:#7a4a12; color:#ffd9a8; }
 .gpRemove{ cursor:pointer; color:#b04545; font-weight:700; border:none; background:none; font-size:14px; }
 .gpMove{ font-size:12px; padding:3px 6px; border:1px solid #c7ccd4; border-radius:6px; background:#fff; cursor:pointer; }
+.sdot{ display:inline-block; width:10px; height:10px; border-radius:50%; vertical-align:0; }
+.sdot.sg{ background:#1f9e52; } .sdot.sr{ background:#d14343; } .sdot.sgrey{ background:#aab0ba; }
+.wTable{ width:100%; border-collapse:collapse; }
+.wTable th,.wTable td{ padding:7px 9px; border-bottom:1px solid #e9ecf1; font-size:12.5px; text-align:left; vertical-align:top; }
+.wTable th{ font-size:10.5px; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); }
+.wTable td.c,.wTable th.c{ text-align:center; }
+.wCur{ font-weight:800; }
+.wHist{ color:var(--muted); font-size:11.5px; }
+.wStat{ display:inline-block; font-size:10px; font-weight:700; border-radius:999px; padding:1px 7px; white-space:nowrap; }
+.ws-live{ background:#e6f4ea; color:#1f6f43; } .ws-del{ background:#f3f4f6; color:#8a919c; } .ws-sold{ background:#e8eefb; color:#2d5bbf; }
+.wdrop{ color:#1f9e52; font-weight:700; }
 #chkTable thead tr:first-child th{ position:static; top:auto; z-index:auto; }
 #chkTable th.gsales, #chkTable td.gsales{ border-left:2px solid #c3ccda; border-right:2px solid #c3ccda; }
 #chkTable tr.own{ background:#bfe8cc; }
@@ -126,9 +150,17 @@ td.cgr.buycell{ background:#eef4ff; }
   .p10{ color:var(--green); font-weight:600; }
   .dash{ color:#c3c9d4; }
   .cav{ background:#fffdf5; border-left:4px solid var(--amber); border-radius:10px; padding:13px 15px; margin-top:16px; font-size:12.5px; }
-  .tabs{ display:flex; gap:4px; margin:6px 0 14px; border-bottom:2px solid var(--line); }
-  .tabbtn{ background:none; border:none; padding:9px 16px; font-size:14px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; }
+  .tabs{ display:flex; flex-wrap:wrap; align-items:flex-end; gap:2px 4px; margin:6px 0 14px; border-bottom:2px solid var(--line); }
+  .tabbtn{ background:none; border:none; padding:9px 14px; font-size:14px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; }
   .tabbtn.active{ color:var(--navy); border-bottom-color:var(--navy); }
+  .tabmore{ position:relative; margin-left:auto; }
+  .moretab{ background:none; border:none; padding:9px 14px; font-size:14px; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-2px; white-space:nowrap; }
+  .moretab.active{ color:var(--navy); border-bottom-color:var(--navy); }
+  .moremenu{ display:none; position:absolute; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--line); border-radius:10px; box-shadow:0 8px 24px rgba(20,34,59,.14); padding:6px; z-index:30; min-width:210px; }
+  .moremenu.open{ display:block; }
+  .moremenu .tabbtn{ display:block; width:100%; text-align:left; border-bottom:none; margin:0; padding:9px 12px; border-radius:7px; }
+  .moremenu .tabbtn:hover{ background:#f2f5fa; }
+  .moremenu .tabbtn.active{ background:#eef6ff; color:var(--navy); }
   .pane{ display:none; } .pane.active{ display:block; }
   .cmp h2{ font-size:19px; margin:26px 0 8px; border-bottom:2px solid var(--line); padding-bottom:6px; }
   .cmp .csub{ color:var(--muted); font-size:13px; margin:0 0 14px; }
@@ -153,18 +185,24 @@ td.cgr.buycell{ background:#eef4ff; }
 <body>
 <div class="wrap">
   <h1>1998 Finest Non-Protected Refractor — Want List</h1>
-  <p class="sub">Every Hall of Famer in the set, the heavily-collected non-HOF names, and the 1998 Draft top-10. Tick the box for cards you own (row turns green, the ? disappears); hit the yellow <strong>?</strong> for ones you're still deciding on. Shows the last 5 PSA-graded sales and full population. Saves on this device. USD · Oct 2026.</p>
+  <p class="sub">Every Hall of Famer in the set, the heavily-collected non-HOF names, and the 1998 Draft top-10. The checkbox marks cards you own (row turns green). Shows the last 5 PSA-graded sales and full population. Saves on this device. USD · Dec 2026.</p>
   <div class="caveat"><strong>⚠ "NPR" label caveat.</strong> A true Non-Protected Refractor has a refractor on <em>both</em> front and back. Many PSA-slabbed "NPR" cards are actually ordinary Refractors with the protective coating peeled off — front refractor only, no back refractor — mislabeled by PSA. Tell them apart by the thickness of the line between the photo and the "NBA Highs" section. So every <strong>population and sales figure here is "PSA-labeled NPR," not verified double-refractor NPR</strong> — the genuine article is rarer, and some low comps are mislabeled peeled refractors, not real NPRs.</div>
 
   <div class="tabs">
     <button class="tabbtn active" data-pane="paneWL">Want List</button>
-    <button class="tabbtn" data-pane="paneCMP">Refractor Comparison</button>
-    <button class="tabbtn" data-pane="paneBARO">Market Barometer</button>
-    <button class="tabbtn" data-pane="paneKOBE">Kobe Fair Value</button>
-    <button class="tabbtn" data-pane="paneYR">PSA 9 by Year</button>
-    <button class="tabbtn" data-pane="paneSET">Set Sales by Year</button>
-    <button class="tabbtn" data-pane="paneGR">PSA Grade Breakdown</button>
     <button class="tabbtn" data-pane="paneGRADE">Grading Plan</button>
+    <button class="tabbtn" data-pane="paneWATCH">Listings Watchlist</button>
+    <button class="tabbtn" data-pane="paneBARO">Market Barometer</button>
+    <button class="tabbtn" data-pane="paneSET">Set Sales by Year</button>
+    <div class="tabmore">
+      <button class="moretab" id="moreBtn" aria-haspopup="true" aria-expanded="false">☰ More ▾</button>
+      <div class="moremenu" id="moreMenu">
+        <button class="tabbtn mitem" data-pane="paneCMP">Refractor Comparison</button>
+        <button class="tabbtn mitem" data-pane="paneKOBE">Kobe Fair Value</button>
+        <button class="tabbtn mitem" data-pane="paneYR">PSA 9 by Year</button>
+        <button class="tabbtn mitem" data-pane="paneGR">PSA Grade Breakdown</button>
+      </div>
+    </div>
   </div>
 
   <div id="paneWL" class="pane active">
@@ -262,27 +300,27 @@ td.cgr.buycell{ background:#eef4ff; }
 
   <div id="paneBARO" class="pane cmp">
     <h2>Card Market Cycle Barometer</h2>
-    <p class="csub">Using the <strong>1986 Fleer Jordan #57</strong> (the hobby's bellwether) as a market proxy. PSA Auction Prices, Oct 2026.</p>
-    <div class="cbox verdict"><p style="margin:0" class="big"><strong>Late-cycle and hot — the mainstream market has reclaimed and passed its COVID-bubble highs, but it's not yet a confirmed top.</strong></p>
-      <p style="margin:8px 0 0">The liquid PSA 9 Jordan trades <strong>above</strong> its 2021 peak and ran vertically in August; volume is near bubble levels and still rising. That's classic late-cycle behavior → elevated pullback risk. But it's not a 2021 replay: the trophy PSA 10 is still 15-45% below its mania highs, and volume hasn't diverged yet. Elevated risk, August a yellow flag — no red "exhaustion" signal fired.</p></div>
+    <p class="csub"><strong>1986 Fleer Jordan #57</strong> (the hobby's bellwether) for the long cycle, your own NPR blue-chips for the current read. PSA Auction Prices, updated Dec 2026.</p>
+    <div class="cbox verdict"><p style="margin:0" class="big"><strong>Late-cycle — the 2026 run peaked in Sept–Oct and momentum has now turned down. Froth coming off a hot top, not (yet) a crash.</strong></p>
+      <p style="margin:8px 0 0">The run that carried the liquid blue-chips above their 2021 highs topped out in <strong>October '26</strong> and has started cooling: your <strong>Kobe NPR PSA 9</strong> hit ~$2,880 in October and has since retraced ~25–30% to ~$2,000; the trophy PSA 10s spiked to multiples of early-2025 levels and eased off. Volume is still healthy, so this reads as the top of a wave losing steam rather than a bust. Practical upshot: the tailwind that justified chasing is gone — <strong>patience and disciplined offers now win</strong>, and sellers are likelier to come to you. Supports waiting out stubborn asks (e.g. the Mutombo).</p></div>
     <div class="grid">
-      <div class="stat"><div class="n">$45k</div><div class="l">PSA 9 Jordan, Aug-Oct '26 avg</div></div>
-      <div class="stat"><div class="n">$33.9k</div><div class="l">2021 bubble avg (now exceeded)</div></div>
-      <div class="stat"><div class="n">+22%</div><div class="l">PSA 9 Jul→Aug '26 jump</div></div>
-      <div class="stat"><div class="n">−15/−44%</div><div class="l">PSA 10 still below 2021 avg/max</div></div>
+      <div class="stat"><div class="n">~$2,880</div><div class="l">Kobe NPR PSA 9, Oct '26 peak</div></div>
+      <div class="stat"><div class="n">~$1,995</div><div class="l">Kobe NPR PSA 9, Nov '26 (−26% off peak)</div></div>
+      <div class="stat"><div class="n">+41%</div><div class="l">Kobe NPR PSA 9, May→Nov '26</div></div>
+      <div class="stat"><div class="n">2.5–3×</div><div class="l">Trophy PSA 10s vs early '25</div></div>
     </div>
     <h2>The bellwether's two cycles — price &amp; volume</h2>
     <p class="csub">1986 Fleer Jordan PSA 9: average price (line) + sales per year (bars). 2021 bubble, 2022-23 bust (volume to 37), 2024-26 run to new highs.</p>
     <div class="cbox"><div class="chartbox"><canvas id="cycleChart"></canvas></div></div>
-    <h2>The August move</h2>
-    <p class="csub">PSA 9 Jordan monthly average, trailing 12 months — flat into spring, then the August acceleration to ~$46k.</p>
+    <h2>The 2026 run and the October peak — your set</h2>
+    <p class="csub">Kobe NPR #175 PSA 9 monthly sale prices, 2026 — flat into spring, a surge into an <strong>October top (~$2,880)</strong>, then a pullback to ~$2,000 in November. This is the clearest "momentum has turned" signal in your own cards.</p>
     <div class="cbox"><div class="chartbox" style="height:270px"><canvas id="moChart"></canvas></div></div>
     <h2>Mainstream vs. trophy (indexed, 2019 = 100)</h2>
     <div class="cbox"><div class="chartbox"><canvas id="divChart"></canvas></div></div>
     <p class="cnote">PSA 9 (liquid) made a new high; PSA 10 (trophy) recovered to ~$362k but is still short of its 2021 $423k-avg / $738k-max mania. Liquid leading, trophy lagging = more retail-driven than 2021.</p>
     <h2>Leading indicators of a top — current reads</h2>
     <div class="cbox"><table><thead><tr><th>Indicator</th><th>Reading now</th></tr></thead><tbody id="indic"></tbody></table></div>
-    <div class="cbox verdict"><p style="margin:0"><strong>For the set:</strong> your NPR basket is ~$11.4k now vs ~$4.9k at the 2021 peak on ~10× the 2022-23 volume — same wave, same late-cycle risk. Since volume vanishes in downturns, prioritize the <strong>scarce names while they're listed</strong> and stay price-disciplined on the <strong>liquid stars</strong>. Watch for the turn: PSA 9 volume stalling while price holds, and BIN asks detaching further from auction comps.</p></div>
+    <div class="cbox verdict"><p style="margin:0"><strong>For the set:</strong> the turn we were watching for has started — liquid PSA 9 prices rolled over off the October peak while BIN asks stayed stubbornly high (the classic late-cycle bid-ask gap). Play it two ways: keep buying the <strong>genuinely scarce names</strong> that rarely list (they don't re-appear in a downturn), but there's <strong>no rush on the liquid stars</strong> — those will keep drifting toward you, so let auctions clear and lowball the aspirational BINs. Watch next: whether PSA 9 volume also fades (confirming a real cooldown) or prices stabilize into the new year.</p></div>
   </div>
 
   <div id="paneKOBE" class="pane cmp">
@@ -384,6 +422,13 @@ td.cgr.buycell{ background:#eef4ff; }
     <div id="gpSections"></div>
 
     <div class="cbox tldr"><p style="margin:0"><strong>Note on Penny Hardaway (#170).</strong> You're waiting for a graded copy to surface rather than grading a raw — so he's intentionally kept out of the submission plan.</p></div>
+  </div>
+
+  <div id="paneWATCH" class="pane cmp">
+    <h2>Listings watchlist</h2>
+    <p class="csub">Specific eBay listings I'm tracking. Current price is as of the last manual update (shown per row); older asking prices are listed under Price history. Seller dot: <span class="sdot sg"></span> green = high-volume store, unlikely to delist a lowball (more likely to relist/counter); <span class="sdot sr"></span> red = small/occasional seller, more likely to pull a listing after an aggressive offer (what burned the Penny &amp; Grant Hill offers). Fair-value notes use PSA comps time-adjusted to Dec 2026.</p>
+    <div id="watchSections"></div>
+    <p class="cnote">To add a listing, send me the eBay link (and any price history) and I'll append it. Prices here don't auto-refresh — they reflect the last time I pulled each listing.</p>
   </div>
 
 </div>
@@ -765,23 +810,23 @@ function buildBaro(){
     {type:"bar",label:"Sales (volume)",data:vol,backgroundColor:"#9fb4d6",yAxisID:"y2",order:2},
     {type:"line",label:"PSA 9 avg price",data:p9,borderColor:"#c0392b",backgroundColor:"#c0392b",borderWidth:3,tension:.25,pointRadius:3,yAxisID:"y",order:1}]},
     options:{responsive:true,maintainAspectRatio:false,scales:{y:{position:"left",title:{display:true,text:"PSA 9 avg ($)"},ticks:{callback:v=>"$"+(v/1000)+"k"}},y2:{position:"right",grid:{drawOnChartArea:false},title:{display:true,text:"# sales"}}},plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+(c.dataset.yAxisID==="y"?"$"+c.parsed.y.toLocaleString():c.parsed.y)}}}}});
-  const moL=["Oct '25","Nov","Dec","Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct"];
-  const mo=[27865,27078,26546,28170,29254,26920,29440,39507,33491,37223,45616,42992,45332];
-  new Chart($("moChart"),{type:"line",data:{labels:moL,datasets:[{label:"PSA 9 monthly avg",data:mo,borderColor:"#c0392b",backgroundColor:"#c0392b",borderWidth:3,tension:.2,pointRadius:3}]},
-    options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>"$"+(v/1000)+"k"}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"$"+c.parsed.y.toLocaleString()}}}}});
+  const moL=["Jan '26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+  const mo=[1500,null,null,1200,1410,null,null,2000,1900,2685,1995];
+  new Chart($("moChart"),{type:"line",data:{labels:moL,datasets:[{label:"Kobe NPR PSA 9 sale",data:mo,borderColor:"#c0392b",backgroundColor:"#c0392b",borderWidth:3,tension:.2,spanGaps:true,pointRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,scales:{y:{ticks:{callback:v=>"$"+v.toLocaleString()}}},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>"$"+c.parsed.y.toLocaleString()}}}}});
   const base9=p9[2],base10=p10[2];
   new Chart($("divChart"),{type:"line",data:{labels:yrs,datasets:[
     {label:"PSA 9 (liquid)",data:p9.map(v=>Math.round(v/base9*100)),borderColor:"#c0392b",backgroundColor:"#c0392b",borderWidth:2.5,tension:.25,pointRadius:3},
     {label:"PSA 10 (trophy)",data:p10.map(v=>Math.round(v/base10*100)),borderColor:"#6b3fa0",backgroundColor:"#6b3fa0",borderWidth:2.5,tension:.25,pointRadius:3}]},
     options:{responsive:true,maintainAspectRatio:false,scales:{y:{type:"logarithmic",title:{display:true,text:"Index (2019=100)"}}},plugins:{legend:{position:"bottom"}}}});
   const ind=[
-   ["Price vs prior bubble","<span class='dot r'>●</span> Red — PSA 9 above its 2021 avg (new high)"],
-   ["Parabolic acceleration","<span class='dot a'>●</span> Amber — August +22% vertical"],
-   ["Volume vs price","<span class='dot g'>●</span> Green — volume still rising with price (no divergence)"],
-   ["Trophy end (PSA 10)","<span class='dot g'>●</span> Green — still 15-45% below 2021"],
-   ["Low-end / commons froth","<span class='dot a'>●</span> Amber — NPR commons flooded in at ~$20"],
-   ["Seller greed / bid-ask gap","<span class='dot a'>●</span> Amber — eBay asks 1.5-2× over comps"],
-   ["Grading supply response","<span class='dot a'>●</span> Amber — graded supply rising into the move"]];
+   ["Price momentum","<span class='dot r'>●</span> Red — turned down: blue-chip PSA 9 ~25–30% off the Oct peak"],
+   ["Price vs prior bubble","<span class='dot a'>●</span> Amber — still above 2021 highs, but rolling over"],
+   ["Volume vs price","<span class='dot g'>●</span> Green — volume still healthy, no capitulation yet"],
+   ["Trophy end (PSA 10)","<span class='dot a'>●</span> Amber — spiked 2.5–3× then easing off the top"],
+   ["Low-end / commons froth","<span class='dot a'>●</span> Amber — NPR commons still flooding in at ~$20"],
+   ["Seller greed / bid-ask gap","<span class='dot r'>●</span> Red — eBay asks 1.5–2× over comps even as sales cool (e.g. Mutombo $650 vs ~$400 fair)"],
+   ["Grading supply response","<span class='dot a'>●</span> Amber — graded supply still rising into a softening bid"]];
   const tb=$("indic"); ind.forEach(r=>{const tr=document.createElement("tr");tr.innerHTML=`<td class="c"><strong>${r[0]}</strong></td><td class="c">${r[1]}</td>`;tb.appendChild(tr);});
 }
 let kobeBuilt=false;
@@ -939,10 +984,39 @@ function renderGrading(){
   const toBuy=vals.filter(v=>v==="buy_high"||v==="buy_maybe").length;
   setTxt("gpSlots",(submitted+allotted)+" / 16"); setTxt("gpSub",submitted); setTxt("gpAllot",allotted); setTxt("gpCons",toBuy);
 }
+// ---- Listings Watchlist tab ----
+// [card, grade, url, current, [priceHistory], status(live/delisted/sold), seller, sellerUrl, sclass(sg/sr/sgrey), note]
+const WATCH_GRADED=[
+  ["Dikembe Mutombo #15","PSA 10","https://www.ebay.com/itm/307307450862","$649.95 BIN/BO",[],"live","Niagara Sports Cards","https://www.ebay.com/str/uncleeddiesgarage","sg","Fair ~$400 (spring comps adj to Dec '26). Only copy listed. <b>📨 Messaged $400 offer Dec 2 '26 — awaiting reply.</b>"],
+  ["Scottie Pippen #117","PSA 8","https://www.ebay.ca/itm/920199781349","$450 BO",["$1,950 (Oct 1 '26)","$999"],"live","kutzbytat","https://www.ebay.ca/usr/kutzbytat","sr","Overpriced — only graded comp is a PSA 9 at $150; raws $28–100. Fair ~$100–150."],
+  ["Allen Iverson #42","PSA 8","https://www.ebay.com/itm/407395716567","$395 (auction · 0 bids · ends ~Dec 5)",[],"live","007tjl","https://www.ebay.com/usr/007tjl","sg","You'd rather have a PSA 9. PSA 8 comps $117–350; let the auction clear ~$250–300."],
+  ["Grant Hill #165","PSA 10","","Delisted",["$250 ask — you offered $150"],"delisted","—","","sgrey","Pulled after the lowball. The one you regret. Fair ~$275–290 (adj)."],
+  ["Anfernee Hardaway #170","PSA 8","","Delisted",["$450 ask — you offered $300"],"delisted","—","","sgrey","Pulled after the lowball. You're waiting for a graded copy to resurface."],
+];
+const WATCH_RAW=[
+  ["Reggie Miller #56","Raw NPR","https://www.ebay.ca/itm/336760215197","$200 BO",[],"live","yeszirrr_collects","https://www.ebay.ca/usr/yeszirrr_collects","sr","Genuine dual-sided NPR, ungraded. 9 watchers."],
+  ["Ray Allen #8","Raw NPR","https://www.ebay.ca/itm/336760218117","$135 BO",[],"live","yeszirrr_collects","https://www.ebay.ca/usr/yeszirrr_collects","sr","Genuine dual-sided NPR, ungraded. 14 watchers."],
+  ["Allan Houston #31","Raw NPR","https://www.ebay.ca/itm/317501026709","$16.50 BIN",[],"live","THE INSERT MAN","https://www.ebay.ca/str/theinsertman","sg","Cheap filler; no graded NPR exists for #31 (buy raw, maybe a grade candidate)."],
+];
+function wRow(r){
+  const [card,grade,url,cur,hist,status,seller,surl,scls,note]=r;
+  const link=url?'<a href="'+url+'" target="_blank" rel="noopener">view ↗</a>':'<span class="dash">—</span>';
+  const sp=status==="delisted"?'<span class="wStat ws-del">Delisted</span>':status==="sold"?'<span class="wStat ws-sold">Sold</span>':'<span class="wStat ws-live">Active</span>';
+  const histTxt=hist&&hist.length?hist.join(' → '):'<span class="dash">—</span>';
+  const sell=seller==="—"?'<span class="dash">—</span>':'<span class="sdot '+scls+'"></span> '+(surl?'<a href="'+surl+'" target="_blank" rel="noopener">'+seller+'</a>':seller);
+  return '<tr><td><b>'+card+'</b><br>'+link+'</td><td>'+grade+'</td><td class="wCur">'+cur+'</td><td class="wHist">'+histTxt+'</td><td>'+sp+'</td><td>'+sell+'</td><td>'+note+'</td></tr>';
+}
+function wTable(rows){ return '<table class="wTable"><thead><tr><th>Card</th><th>Grade</th><th>Current price</th><th>Price history</th><th>Status</th><th>Seller</th><th>Notes / fair value</th></tr></thead><tbody>'+rows.map(wRow).join('')+'</tbody></table>'; }
+function renderWatch(){
+  const w=document.getElementById("watchSections"); if(!w) return;
+  w.innerHTML='<h3 class="gpsec">Graded <span class="gpCount">'+WATCH_GRADED.length+'</span></h3><div class="cbox">'+wTable(WATCH_GRADED)+'</div>'+
+    '<h3 class="gpsec">Ungraded (raw NPR) <span class="gpCount">'+WATCH_RAW.length+'</span></h3><div class="cbox">'+wTable(WATCH_RAW)+'</div>';
+}
 document.querySelectorAll('.tabbtn').forEach(btn=>{ btn.addEventListener('click',()=>{
   document.querySelectorAll('.tabbtn').forEach(b=>b.classList.remove('active'));
   document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
   btn.classList.add('active'); document.getElementById(btn.dataset.pane).classList.add('active');
+  const _mb=document.getElementById('moreBtn'); if(_mb){ _mb.classList.toggle('active', btn.classList.contains('mitem')); const _mm=document.getElementById('moreMenu'); if(_mm) _mm.classList.remove('open'); }
   if(btn.dataset.pane==='paneCMP'){ buildCompare(); setTimeout(()=>window.dispatchEvent(new Event('resize')),30); }
   if(btn.dataset.pane==='paneBARO'){ buildBaro(); setTimeout(()=>window.dispatchEvent(new Event('resize')),30); }
   if(btn.dataset.pane==='paneKOBE'){ buildKobe(); setTimeout(()=>window.dispatchEvent(new Event('resize')),30); }
@@ -950,8 +1024,14 @@ document.querySelectorAll('.tabbtn').forEach(btn=>{ btn.addEventListener('click'
   if(btn.dataset.pane==='paneSET'){ buildSet(); setTimeout(()=>window.dispatchEvent(new Event('resize')),30); }
   if(btn.dataset.pane==='paneGR'){ buildGrades(); setTimeout(()=>window.dispatchEvent(new Event('resize')),30); }
   if(btn.dataset.pane==='paneGRADE'){ renderGrading(); }
+  if(btn.dataset.pane==='paneWATCH'){ renderWatch(); }
 }); });
 renderGrading();
+renderWatch();
+(function(){ const mb=document.getElementById('moreBtn'), mm=document.getElementById('moreMenu'); if(!mb||!mm) return;
+  mb.addEventListener('click',e=>{ e.stopPropagation(); const open=mm.classList.toggle('open'); mb.setAttribute('aria-expanded',open?'true':'false'); });
+  document.addEventListener('click',e=>{ if(!mm.contains(e.target)&&e.target!==mb){ mm.classList.remove('open'); mb.setAttribute('aria-expanded','false'); } });
+})();
 </script>
 </body>
 </html>
